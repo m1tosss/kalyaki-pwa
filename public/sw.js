@@ -1,4 +1,8 @@
-const CACHE = 'kalyaki-v3'
+const SCOPE = self.registration.scope
+const PREFIX = 'kalyaki-' + SCOPE + '-'
+const CACHE = PREFIX + 'v4'
+const MANIFEST = new URL('manifest.webmanifest', SCOPE)
+const LEGACY = new Set(['kalyaki-v1', 'kalyaki-v2', 'kalyaki-v3'])
 const files = [
   './',
   './index.html',
@@ -9,7 +13,7 @@ const files = [
   './child-mode.js',
   './recognize.js',
   './art.js',
-  './manifest.webmanifest',
+  './manifest.webmanifest?v=4',
   './assets/sketches.bin',
   './assets/dragon.webp',
   './assets/sky.webp',
@@ -24,7 +28,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(files))
+      .then((cache) => cache.addAll(files.map((file) => new Request(file, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   )
 })
@@ -34,7 +38,9 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((key) => key.startsWith('kalyaki-') && key !== CACHE).map((key) => caches.delete(key)),
+          keys
+            .filter((key) => key !== CACHE && (key.startsWith(PREFIX) || LEGACY.has(key)))
+            .map((key) => caches.delete(key)),
         ),
       )
       .then(() => self.clients.claim()),
@@ -42,10 +48,12 @@ self.addEventListener('activate', (event) => {
 })
 self.addEventListener('fetch', (event) => {
   const request = event.request
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
+  if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const saved = await cache.match(request, { ignoreSearch: request.mode === 'navigate' })
+      const saved = await cache.match(request, {
+        ignoreSearch: request.mode === 'navigate' || new URL(request.url).pathname === MANIFEST.pathname,
+      })
       return saved || fetch(request)
     }),
   )

@@ -53,12 +53,19 @@ def run():
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('dialog', lambda d: d.accept())
         page.goto(url)
+        # Chromium resolves a manifest id relative to the origin, not the
+        # manifest directory. Two GitHub Pages apps must not share the root id.
+        cdp = context.new_cdp_session(page)
+        expected_id = url + 'kalyaki-pwa/'
+        assert cdp.send('Page.getAppId')['appId'] == expected_id
         page.evaluate('navigator.serviceWorker.ready')
         page.wait_for_function('!!navigator.serviceWorker.controller')
         assert page.evaluate('caches.keys().then(keys=>keys.length)') == 1
         context.set_offline(True)
         page.reload()
         page.wait_for_selector('#pencils button')
+        assert cdp.send('Page.getAppId')['appId'] == expected_id
+        assert page.evaluate("fetch('./manifest.webmanifest').then(r=>r.json()).then(m=>m.id)") == '/kalyaki-pwa/'
         page.click('#magic')
         assert page.is_visible('#toast')
         page.click('#audio')
@@ -136,7 +143,6 @@ def run():
         page.tap('#lock')
         assert not page.is_visible('dialog')
         page.tap('[data-color="2"]')
-        cdp=context.new_cdp_session(page)
         def fingers(event, positions):
             cdp.send('Input.dispatchTouchEvent', dict(type=event,
                 touchPoints=[dict(x=x,y=y,id=i+1) for i,(x,y) in enumerate(positions)]))
