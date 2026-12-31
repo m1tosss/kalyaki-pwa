@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "lang": "ru",
+  "name": "Каляки — волшебная рисовалка",
+  "short_name": "Каляки",
+  "description": "Рисуй пальцем и превращай каракули в сказочные картинки.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a6e3ff",
+  "theme_color": "#a6e3ff",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
