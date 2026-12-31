@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a6e3ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Каляки">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/nunito-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title>Каляки — волшебная рисовалка</title>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="spark"><path fill="currentColor" stroke="none" d="M12 0C14 9 15 10 24 12C15 14 14 15 12 24C10 15 9 14 0 12C9 10 10 9 12 0Z"/></g>
+      <linearGradient id="gold" x2="0.3" y2="1"><stop stop-color="#fff5a2"/><stop offset=".46" stop-color="#ffdc35"/><stop offset="1" stop-color="#ffae20"/></linearGradient>
+      <path id="star" d="M27 6Q32-4 37 6L43 17L56 19Q67 20 59 29L50 38L52 51Q54 62 44 57L32 51L20 57Q10 62 12 51L14 38L5 29Q-3 20 8 19L21 17Z"/>
+      <g id="pic">
+        <path d="M6 24l-1-14q-.2-3 3-3l16-2" stroke="#667bdb"/>
+        <g transform="rotate(6,19,18)">
+          <rect x="9" y="9" width="21" height="19" rx="4" fill="#bef1ff" stroke="#5869bd"/>
+          <path d="M10 24l4-4q2-2 4 0l1 1 4-5q1-1 3 1l3 4v3q0 3-3 3H13q-2 0-3-3" stroke="none" fill="#55cd92"/>
+          <circle cx="15" cy="15" r="2.4" fill="#ffb331" stroke="none"/>
+        </g>
+      </g>
+      <g id="loud"><path d="M4 13q0-2 2-2h4l6-5q2-1 2 1v18q0 2-2 1l-6-5H6q-2 0-2-2Z" fill="currentColor" stroke-width="1.8"/></g>
+      <g id="open"><path d="M11 14V9a7 6.5 0 0114-1" transform="translate(-1 0)"/></g>
+      <g id="shut"><path d="M10 14V9a6 6 0 0112 0v5"/></g>
+      <g id="padlock"><rect x="6" y="13" width="20" height="15" rx="4" fill="currentColor" stroke-width="2"/><path d="M16 19v3" stroke="white" stroke-width="3.7"/></g>
+      <g id="back"><path d="M12 6l-8 7 8 7M5 13h12c7 0 11 4 11 12" stroke-width="4"/></g>
+      <g id="bin"><path d="M5 9h22M13 5h6M8 10l1 14q0 4 4 4h6q4 0 4-4l1-14M14 15v7m4-7v7" /></g>
+      <g id="cross"><path d="M8 8l16 16M8 24L24 8"/></g>
+      <g id="save"><path d="M16 4v16m-7-7 7 7 7-7M5 21v3a3 3 0 003 3h16a3 3 0 003-3v-3"/></g>
+      <g id="wand">
+        <path d="M13 56L39 26" stroke="#5624b9" stroke-width="12"/>
+        <path d="M13 55L39 25" stroke="#ffe494" stroke-width="9"/>
+        <path d="M13 55L39 25" stroke="#fa9a40" stroke-width="5"/>
+        <path d="M14 53L39 25" stroke="#fff4b8" stroke-width="3" stroke-dasharray="6 4"/>
+        <g transform="translate(24 0) rotate(13 17 20) scale(.61)">
+          <use href="#star" fill="url(#gold)" stroke="#ffac23" stroke-width="4"/>
+          <path d="M11 24l12-2q2 0 3-2l5-10" stroke="#fffbc5" stroke-width="5"/>
+        </g>
+        <use href="#spark" transform="translate(4 13) scale(.64)" color="#fff4a8"/>
+        <use href="#spark" transform="translate(38 43) scale(.6)" color="#fff4a8"/>
+        <circle cx="23" cy="6" r="2.5" stroke="none" fill="white"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main>
+    <header>
+      <h1 aria-label="Каляки">
+        <svg class="logo-star" viewBox="-4 -5 72 72" aria-hidden="true">
+          <use href="#star" stroke="white" stroke-width="9"/>
+          <use href="#star" fill="url(#gold)" stroke="#ffb235" stroke-width="1.8"/>
+          <path d="M9 24l12-2q2 0 3-2l6-11" stroke="#ffffc3" stroke-width="3.5"/>
+          <path d="M22 30v3m20-3v3" stroke="#663465" stroke-width="5"/>
+          <path d="M28 35q4 6 8 0" stroke="#663465" stroke-width="2.5"/>
+          <path d="M17 37h3m24 0h3" stroke="#ff9676" stroke-width="4.5"/>
+        </svg>
+        <span aria-hidden="true" class="letters"><b>К</b><b>а</b><b>л</b><b>я</b><b>к</b><b>и</b></span>
+      </h1>
+      <nav aria-label="Приложение">
+        <button id="gallery" class="raised" aria-label="Мои рисунки"><svg viewBox="0 0 32 32"><use href="#pic"/></svg><span>Мои рисунки</span></button>
+        <button id="audio" class="raised" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 32 32"><use href="#loud"/><path class="on" d="M22 11q5 5 0 10m4-14q8 9 0 18"/><path class="off" d="M23 13l6 6m-6 0 6-6"/></svg></button>
+        <button id="lock" class="raised" aria-label="Детский режим" aria-pressed="false">
+          <svg viewBox="0 0 32 32"><use class="off" href="#open"/><use class="on" href="#shut"/><use href="#padlock"/></svg>
+        </button>
+      </nav>
+    </header>
+    <section id="paper" aria-label="Лист для рисования">
+      <div id="placeholder">
+        <img src="assets/dragon.webp" width="660" height="660" alt="Дракончик с карандашом" draggable="false">
+        <h2>Нарисуй что-нибудь!</h2>
+      </div>
+      <canvas id="canvas" aria-label="Рисуй пальцем, стилусом или мышкой"></canvas>
+      <div class="paper-tools">
+        <button id="undo" aria-label="Отменить" disabled><svg viewBox="0 0 32 32"><use href="#back"/></svg></button>
+        <button id="redo" aria-label="Повторить" disabled><svg viewBox="0 0 32 32"><use href="#back" transform="translate(32 0) scale(-1 1)"/></svg></button>
+        <button id="clear" aria-label="Очистить лист" disabled><svg viewBox="0 0 32 32"><use href="#bin"/></svg></button>
+      </div>
+      <div id="result" hidden></div>
+      <div id="magic-fx" hidden></div>
+    </section>
+    <footer>
+      <div id="draw-tools">
+        <div class="tray">
+          <div id="pencils" role="group" aria-label="Цвет карандаша"></div>
+          <div class="tool-group">
+            <button id="eraser" aria-label="Ластик" aria-pressed="false">
+              <svg viewBox="0 0 56 56">
+                <g transform="rotate(38 28 28)" stroke-width="1.5">
+                <rect x="13" y="5" width="30" height="47" rx="8" fill="#cc588b" stroke="#d56d97"/>
+                <rect x="13" y="4" width="30" height="44" rx="8" fill="#ff9cb0" stroke="#f17391"/>
+                <rect x="14" y="4" width="24" height="42" rx="7" stroke="none" fill="#ffb7c6"/>
+                <path d="M13 23h30v16H13Z" stroke="#4b8edc" fill="#63aff6"/>
+                <path d="M14 23h24v15H14Z" stroke="none" fill="#95d7ff"/>
+                <path d="M18 18v-6q0-3 3-3h4" stroke="#ffe0e8" stroke-width="3.5"/>
+                <path d="M18 27v7" stroke="#c2efff" stroke-width="3"/>
+                </g>
+              </svg>
+            </button>
+            <button id="size" aria-label="Толщина линии" aria-expanded="false"><span></span></button>
+            <div class="sizes" role="group" aria-label="Толщина линии" hidden></div>
+          </div>
+        </div>
+        <button id="magic" class="primary"><svg viewBox="0 0 66 64"><use href="#wand"/></svg>Оживить!<svg class="stars" viewBox="0 0 27 44"><use href="#spark" x="2"/><use href="#spark" transform="translate(0 29) scale(.5)"/></svg></button>
+      </div>
+      <div id="result-tools" hidden>
+        <button class="raised" id="edit"><svg viewBox="0 0 32 32"><use href="#back"/></svg>К рисунку</button>
+        <button class="raised" id="download" disabled><svg viewBox="0 0 32 32"><use href="#save"/></svg>Скачать</button>
+        <button class="primary" id="fresh"><svg viewBox="0 0 40 40"><path fill="#fff" stroke="#fff" d="M7 6q0-3 3-3h14l9 9v22q0 3-3 3H10q-3 0-3-3Z"/><path d="M24 3v9h9" fill="#dbceff" stroke="#c3aaff"/><path stroke="#9058eb" d="M20 15v14m-7-7h14"/></svg>Новый лист</button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="modal-heading">
+    <button id="close" aria-label="Закрыть"><svg viewBox="0 0 32 32"><use href="#cross"/></svg></button>
+    <h2 id="modal-heading"></h2>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
